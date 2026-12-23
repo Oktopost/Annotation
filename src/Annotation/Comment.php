@@ -23,6 +23,7 @@ class Comment
 		if (!is_string($name) || (!is_object($target) && !is_string($target)))
 			return null;
 		
+		// Don't check with is_callable(): since PHP 8.0 it returns false for a non-static method given by class name.
 		try
 		{
 			return new \ReflectionMethod($target, $name);
