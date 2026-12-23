@@ -27,6 +27,14 @@
         }
     },
     "scripts": {
-        "test": "./vendor/bin/phpunit tests"
+        "test": "./vendor/bin/phpunit tests",
+        "test:coverage": [
+            "@putenv XDEBUG_MODE=coverage",
+            "./vendor/bin/phpunit tests --coverage-text --coverage-html coverage"
+        ]
+    },
+    "scripts-descriptions": {
+        "test": "Run the unit tests",
+        "test:coverage": "Run the unit tests and print code coverage, with an HTML report in coverage/ (requires Xdebug or PCOV)"
     }
 }

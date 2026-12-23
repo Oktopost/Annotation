@@ -156,7 +156,8 @@ class CommentTest extends \PHPUnit\Framework\TestCase
 			'array with array as class'	=> [[[], 'a']],
 			'array with invalid method'	=> [[CommentTest_HelpClass::class, []]],
 			'null'						=> [null],
-			'integer'					=> [5]
+			'integer'					=> [5],
+			'reflector without comment'	=> [new \ReflectionParameter('strlen', 0)]
 		];
 	}
 	
