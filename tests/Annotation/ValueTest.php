@@ -50,6 +50,12 @@ class ValueTest extends \PHPUnit\Framework\TestCase
 		self::assertEquals('string', $value->get([ValueTest::class, __FUNCTION__]));
 	}
 	
+	public function test_get_WithoutAnnotation_ReturnDefault()
+	{
+		$value = new Value('flag', 'string');
+		self::assertEquals('string', $value->get([ValueTest::class, __FUNCTION__]));
+	}
+	
 	/**
 	 * @flag
 	 */

@@ -9,6 +9,10 @@
 
 # Composer
 /vendor/
+/composer.lock
+
+# Code coverage report
+/coverage/
 
 # Test objects
 /test.php

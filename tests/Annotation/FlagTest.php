@@ -171,4 +171,13 @@ class FlagTest extends \PHPUnit\Framework\TestCase
 		self::assertTrue($annotationA->has([FlagTest::class, __FUNCTION__]));
 		self::assertFalse($annotationB->has([FlagTest::class, __FUNCTION__]));
 	}
+	
+	public function test_hasFlag_Closure_CommentOfClosureUsed()
+	{
+		$withFlag = /** @flag */ function () {};
+		$withoutFlag = function () {};
+		
+		self::assertTrue(Flag::hasFlag($withFlag, 'flag'));
+		self::assertFalse(Flag::hasFlag($withoutFlag, 'flag'));
+	}
 }
